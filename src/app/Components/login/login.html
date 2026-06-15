@@ -1,0 +1,22 @@
+<form [formGroup]="loginForm" (ngSubmit)="login()">
+  
+  <div class="mb-4">
+    <label class="form-label">Username</label>
+    <input formControlName="username" class="form-control" type="text">
+    @if (loginForm.get('username')?.invalid && loginForm.get('username')?.touched) {
+      <div class="text-danger">Username is required.</div>
+    }
+  </div>
+
+  <div class="mb-4">
+    <label class="form-label">Password</label>
+    <input formControlName="password" class="form-control" type="password">
+    @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+      <div class="text-danger">Password must be at least 6 characters.</div>
+    }
+  </div>
+
+  <button type="submit" [disabled]="loginForm.invalid" class="btn btn-primary w-100">
+    Sign In
+  </button>
+</form>

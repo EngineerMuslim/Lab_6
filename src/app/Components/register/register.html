@@ -1,0 +1,67 @@
+<div class="register-card">
+  <h2>Sign Up</h2>
+  <form [formGroup]="registerForm" (ngSubmit)="register()">
+    
+    <div class="mb-3">
+      <label class="form-label">Full Name</label>
+      <input formControlName="fullName" class="form-control"
+             [class.is-valid]="fullName?.valid && fullName?.touched"
+             [class.is-invalid]="fullName?.invalid && fullName?.touched">
+      @if(fullName?.touched && fullName?.invalid) {
+        @if(fullName?.errors?.['required']) { <div class="invalid-feedback d-block">Full Name is Required</div> }
+        @if(fullName?.errors?.['minlength']) { <div class="invalid-feedback d-block">Minimum Length is 5</div> }
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input formControlName="email" class="form-control"
+             [class.is-valid]="email?.valid && email?.touched"
+             [class.is-invalid]="email?.invalid && email?.touched">
+      @if(email?.touched && email?.invalid) {
+        @if(email?.errors?.['required']) { <div class="invalid-feedback d-block">Email is Required</div> }
+        @if(email?.errors?.['email']) { <div class="invalid-feedback d-block">Invalid Email Format</div> }
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Mobiles</label>
+      <div formArrayName="mobiles">
+        @for(m of mobiles.controls; track $index) {
+          <div class="mb-2">
+            <input [formControlName]="$index" class="form-control" placeholder="01xxxxxxxxx"
+                   [class.is-invalid]="m.invalid && m.touched">
+            @if(m.invalid && m.touched) { <div class="invalid-feedback d-block">Invalid Mobile</div> }
+          </div>
+        }
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" (click)="addMobile()">+ Add Number</button>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Password</label>
+      <input type="password" formControlName="password" class="form-control"
+             [class.is-valid]="password?.valid && password?.touched"
+             [class.is-invalid]="password?.invalid && password?.touched">
+      @if(password?.touched && password?.invalid) {
+        @if(password?.errors?.['required']) { <div class="invalid-feedback d-block">Password Required</div> }
+        @if(password?.errors?.['minlength']) { <div class="invalid-feedback d-block">Min length 6</div> }
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Confirm Password</label>
+      <input type="password" formControlName="confirmPassword" class="form-control"
+             [class.is-invalid]="(registerForm.errors?.['passwordMismatch'] || confirmPassword?.invalid) && confirmPassword?.touched">
+      
+      @if(confirmPassword?.touched && confirmPassword?.errors?.['required']) {
+        <div class="invalid-feedback d-block">Confirm Password Required</div>
+      }
+      @if(registerForm.errors?.['passwordMismatch'] && confirmPassword?.touched) {
+        <div class="invalid-feedback d-block">Passwords do not match!</div>
+      }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Register Now</button>
+  </form>
+</div>

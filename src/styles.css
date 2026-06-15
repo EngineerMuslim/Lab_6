@@ -1,1 +1,40 @@
-/* You can add global styles to this file, and also import other style files */
+.register-card {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  max-width: 450px;
+  margin: 50px auto;
+  border: 1px solid #eee;
+}
+
+.invalid-feedback {
+  color: #dc3545 !important; 
+  font-size: 0.875rem;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.form-control-lg {
+  border-radius: 10px;
+  border: 2px solid #e2e8f0;
+  padding: 12px;
+}
+
+.form-control-lg:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+}
+
+.btn-primary {
+  background-color: #6366f1;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #4f46e5;
+}

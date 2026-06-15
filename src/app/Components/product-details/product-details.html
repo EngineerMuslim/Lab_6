@@ -1,0 +1,16 @@
+<style>
+  .details-card { max-width: 500px; margin: 40px auto; padding: 30px; border-radius: 20px; background: #f9f9f9; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+  .back-btn { background: #6c757d; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+</style>
+
+<div class="details-card">
+  @if (product) {
+    <img [src]="product.imgUrl" style="width: 100%; border-radius: 15px;">
+    <h1>{{product.name}}</h1>
+    <p style="font-size: 1.2em; color: #28a745;">Price: {{product.price}} EGP</p>
+    <p>Available Quantity: {{product.quantity}}</p>
+    <a class="back-btn" routerLink="/products">Back to Shopping</a>
+  } @else {
+    <p>Product not found.</p>
+  }
+</div>
